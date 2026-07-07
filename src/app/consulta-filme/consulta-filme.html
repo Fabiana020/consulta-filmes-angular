@@ -1,8 +1,9 @@
 <div>
-    @if(filme) {
-        <h1>{{filme.Title}}</h1>
+    @if(filme()) {
+        <h1>{{filme()?.Title}}</h1>
         <p>
-            <img [src]="filme.Poster" alt="Poster do filme">
+            <img [src]="filme()?.Poster" 
+            alt="Poster do filme">
         </p>
     }
 </div>

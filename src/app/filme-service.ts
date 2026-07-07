@@ -13,4 +13,6 @@ export class FilmeService {
   obterFilme(titulo: string): Observable<Filme> {
     return this.#http.get<Filme>(`${this.API}&t=${titulo}`)
   }
+
+  
 }
