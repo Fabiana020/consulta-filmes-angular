@@ -1,18 +1,25 @@
-import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Filme } from './consulta-filme/filme';
+import { RespostaFilmes } from './filme';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FilmeService {
-  #http =  inject(HttpClient);
-  readonly API = 'https://www.omdbapi.com/?apikey=15dc2ff8'
+  private http = inject(HttpClient);
 
-  obterFilme(titulo: string): Observable<Filme> {
-    return this.#http.get<Filme>(`${this.API}&t=${titulo}`)
+  private readonly urlApi = 'https://www.omdbapi.com/';
+  private readonly chaveApi = '9ea2de3e';
+
+  buscarFilmes(titulo: string): Observable<RespostaFilmes> {
+    const parametros = new HttpParams()
+      .set('apikey', this.chaveApi)
+      .set('s', titulo);
+
+    return this.http.get<RespostaFilmes>(
+      this.urlApi,
+      { params: parametros }
+    );
   }
-
-  
 }

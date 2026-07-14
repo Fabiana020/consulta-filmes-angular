@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #121212;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.cabecalho {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 2.5rem;
+  }
+
+  p {
+    color: #bdbdbd;
+  }
+}
+
+.formulario {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+
+  input {
+    width: min(500px, 70%);
+    padding: 14px;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    background-color: #242424;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+
+    &:focus {
+      border-color: #ffffff;
+    }
+  }
+
+  button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e50914;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #b20710;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.mensagem,
+.carregando {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.lista-filmes {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(220px, 1fr)
+  );
+  gap: 24px;
+}
+
+.filme {
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #242424;
+  box-shadow: 0 4px 15px rgb(0 0 0 / 30%);
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  img,
+  .sem-poster {
+    width: 100%;
+    height: 330px;
+  }
+
+  img {
+    display: block;
+    object-fit: cover;
+  }
+}
+
+.sem-poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #333333;
+  color: #aaaaaa;
+  text-align: center;
+}
+
+.informacoes {
+  padding: 16px;
+
+  h2 {
+    margin: 0 0 15px;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 7px 0;
+    color: #cccccc;
+  }
+}
+
+@media (max-width: 600px) {
+  .formulario {
+    flex-direction: column;
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+}
